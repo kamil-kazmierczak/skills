@@ -23,19 +23,19 @@ Choose the primary purpose using the project's vocabulary and structure:
 | Understand why | Explanation | Relevant context, trade-offs, and links to decisions |
 | Resolve a symptom | Troubleshooting | Recognizable symptoms, diagnosis, fixes, and a recovery check |
 
-Finish with a target page or location, a primary purpose, and a one-sentence brief that names the reader, goal, and outcome.
+Before drafting, settle on the target page, its purpose, and a one-sentence working brief.
 
 ## 2. Verify claims
 
 Match evidence to each claim for the documented version. Use the public API or CLI contract for guarantees, supported configuration for defaults and limits, and tests or safe observations for behavior. Use implementation details to corroborate behavior and reserve guarantees for the public contract. Report discrepancies between sources.
 
-Account for every material claim and example in scope, including steps, output, defaults, requirements, and errors. Confirm each against evidence, remove it if dispensable, or flag it as unverified. In review, record issues in the findings instead of editing the page.
+Account for every material claim and example in scope, including steps, output, defaults, requirements, and errors. Confirm each against evidence or remove it if dispensable. Report material gaps in the PR summary or handoff. If a missing fact is essential to safe use, ask before presenting the procedure as ready. In review, record issues in the findings instead of editing the page.
 
 ## 3. Apply the editorial criteria
 
 - Put the answer, outcome, or first action near the top. Use the project's terms.
 - For procedures, give the recommended path first, specify where to run commands when it matters, put warnings before consequential steps, and show how to recognize success. Include alternate paths and failures that change the reader's next action.
-- Include internal details when they affect integration, operation, diagnosis, or a decision. Link to existing maintainer documentation for deeper rationale.
+- Include internal details only when they affect integration, operation, diagnosis, or a decision. Link to existing maintainer documentation for deeper rationale.
 - Use placeholders for environment-specific values and sensitive data. Label illustrative output when values vary.
 - Keep material that changes the reader's action, understanding, or decision. Link to separate topics that serve a distinct purpose.
 
