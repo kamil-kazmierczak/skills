@@ -29,3 +29,15 @@ machine where you use Codex.
 If you previously linked the imports without the `pocock-` prefix, running
 `./install.sh` creates the new links without deleting the old ones. Remove old
 links only after checking that they point to the former paths in this checkout.
+
+## Uninstall from Codex
+
+```bash
+./uninstall.sh --dry-run   # Show which symlinks would be removed
+./uninstall.sh            # Remove those symlinks
+```
+
+This removes the absolute symlinks created by this checkout's installer,
+including stale links to renamed or removed skills. It leaves skill files,
+regular files, directories, and links to other checkouts alone. Run it from
+this checkout before moving or deleting the checkout.
