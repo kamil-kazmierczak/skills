@@ -1,74 +1,48 @@
 ---
 name: writing-docs
-description: Write, revise, or review software documentation for a specific reader and goal. Use for README files, MkDocs pages, task guides, references, and troubleshooting.
+description: Software documentation. Write new pages, revise existing pages, or review documentation for a specific reader and goal.
 ---
 
 # Writing docs
 
-## 1. Scope the page before writing
+## 1. Scope the page
 
-Read the repository guidance, the target page, nearby docs, and any relevant
-navigation or build configuration. Reuse an existing page if it already serves
-the same purpose.
+Choose the mode from the request. Write or revise the page when asked for changes. For review, leave the page intact and apply the same criteria to identify findings.
 
-State the working brief in one sentence: **This page helps [reader] [do,
-find, or understand something] so they can [recognize the outcome or make a
-decision].** Infer the reader from the task and existing docs. Ask one focused
-question if an unresolved choice about audience, scope, or behavior would
-substantially change the result. Otherwise proceed on the best-supported scope.
+Read the repository guidance, target and neighboring docs, and relevant navigation or build configuration. If the project builds its docs with MkDocs, read the [MkDocs checklist](references/mkdocs.md) now for page placement, navigation, and validation.
 
-Choose the primary purpose; adapt to the project's vocabulary and structure:
+Identify the reader, their goal, and the observable result or decision the page should enable. Ask a focused question if an unresolved choice would materially change the work. Reuse an existing page that serves the same goal.
 
-| Reader needs to | Use | Include |
+Choose the primary purpose using the project's vocabulary and structure:
+
+| Reader needs to | Purpose | Include |
 | --- | --- | --- |
 | Learn by doing | Tutorial | A safe starting point, one guided path, a visible result |
-| Finish a real task | How-to | Necessary prerequisites, steps, and a way to confirm success |
-| Look up a fact | Reference | Verified parameters, defaults, limits, and outcomes that matter |
+| Finish a task | How-to | Prerequisites, steps, and a way to confirm success |
+| Look up a fact | Reference | Verified parameters, defaults, limits, and outcomes |
 | Understand why | Explanation | Relevant context, trade-offs, and links to decisions |
+| Resolve a symptom | Troubleshooting | Recognizable symptoms, diagnosis, fixes, and a recovery check |
 
-Use the table to decide what to leave out, not as a required page template. Link
-to a different topic when it answers a distinct need. For troubleshooting, lead
-with the recognizable symptom or error, then show how to narrow it down, fix it,
-and confirm recovery.
+Finish with a target page or location, a primary purpose, and a one-sentence brief that names the reader, goal, and outcome.
 
-## 2. Establish what is true
+## 2. Verify claims
 
-Check facts against the source appropriate to the claim: the public API or CLI
-contract, supported configuration, tests, or observed behavior in a safe
-environment. Check the version that the page documents. Use implementation as
-evidence when appropriate; do not make an incidental implementation detail sound
-like a guarantee. When sources disagree, report the discrepancy rather than
-guessing which behavior to promise.
+Match evidence to each claim for the documented version. Use the public API or CLI contract for guarantees, supported configuration for defaults and limits, and tests or safe observations for behavior. Use implementation details to corroborate behavior and reserve guarantees for the public contract. Report discrepancies between sources.
 
-Do not invent steps, output, defaults, permissions, errors, or supported
-versions. Use explicit placeholders for environment-specific values; never
-include real credentials or customer data. Label illustrative output when the
-values can vary. Do not claim to have run a command or test you did not run.
+Account for every material claim and example in scope, including steps, output, defaults, requirements, and errors. Confirm each against evidence, remove it if dispensable, or flag it as unverified. In review, record issues in the findings instead of editing the page.
 
-## 3. Draft, then cut
+## 3. Apply the editorial criteria
 
-- Put the answer, outcome, or first action near the top. Use the language and
-  terminology of neighboring docs, concrete headings, and direct instructions.
-- For a procedure, show the recommended path first. Say where to run a command
-  when it matters. Put a warning before a consequential step, and tell the
-  reader what success looks like. Add alternate paths or common failures only
-  when they change what the reader should do.
-- Explain observable behavior and limits. Include an internal detail only if
-  this reader needs it to integrate, operate, diagnose, or make a decision.
-  Put maintainer-only detail in an appropriate existing page or ADR.
-- Delete any sentence whose absence would not change the reader's action,
-  understanding, or decision. Remove generic introductions, repeated
-  summaries, duplicated facts, and sections added only to fill a template.
-  Keep exact commands, labels, units, and warnings that make the page usable.
+- Put the answer, outcome, or first action near the top. Use the project's terms.
+- For procedures, give the recommended path first, specify where to run commands when it matters, put warnings before consequential steps, and show how to recognize success. Include alternate paths and failures that change the reader's next action.
+- Include internal details when they affect integration, operation, diagnosis, or a decision. Link to existing maintainer documentation for deeper rationale.
+- Use placeholders for environment-specific values and sensitive data. Label illustrative output when values vary.
+- Keep material that changes the reader's action, understanding, or decision. Link to separate topics that serve a distinct purpose.
+
+Before moving on, apply every applicable criterion to each section in scope. In review, record the location and reader impact of each issue.
 
 ## 4. Validate and report
 
-For a MkDocs project, read [MkDocs checklist](references/mkdocs.md). Otherwise
-use the project's existing validation commands; do not add tools or change
-application code just to pass the docs check.
+Check that the intended reader can find the page, use it for its primary purpose, and recognize the outcome. Check affected links, use the project's existing validation commands, and exercise safe examples against the documented version when feasible. Report checks that require production access, credentials, or destructive actions as unverified.
 
-Read the page as the target reader: Can they find it, complete the task or find
-the fact, and tell whether it worked? Check affected links and run relevant,
-non-destructive examples in a safe environment when feasible. For a review-only
-request, report concrete findings without rewriting unless asked. For edits,
-report the changed pages, the checks actually run, and anything unverified.
+For writing or revision, report the changed pages. For review, report findings with locations and reader impact. Finish by accounting for applicable checks as passed, failed, or unverified.
