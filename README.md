@@ -3,7 +3,7 @@
 Shared location for personal Codex skills and upstream imports.
 
 - `skills/<skill-name>/SKILL.md`: personal skills.
-- `skills/pocock-skills/<skill-name>/SKILL.md`: imported Matt Pocock skills and their accompanying files. Their MIT license is kept in that group.
+- `skills/pocock-skills/<skill-name>/SKILL.md`: imported Matt Pocock skills and their accompanying files. Their directory and skill names start with `pocock-` (for example, `$pocock-grill-with-docs`). Their MIT license is kept in that group.
 
 ## Install into Codex
 
@@ -25,3 +25,7 @@ updates to existing linked skills are already available from the checkout.
 Run the installer again to add links for new skills, then open a fresh Codex
 session to check that it sees them. Run the installer separately on each
 machine where you use Codex.
+
+If you previously linked the imports without the `pocock-` prefix, running
+`./install.sh` creates the new links without deleting the old ones. Remove old
+links only after checking that they point to the former paths in this checkout.
