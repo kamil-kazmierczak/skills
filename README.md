@@ -4,6 +4,10 @@ Shared agent skills for Codex, Cursor, and Claude Code.
 
 Authoring rules live in [AGENTS.md](AGENTS.md).
 
+## Available skills
+
+- [unknown-unknowns](skills/unknown-unknowns/SKILL.md) — Explores a topic in short turns, with a live mind map, to surface unknown unknowns. Use it when you want to find blind spots, get oriented in an unfamiliar field, or see a topic's landscape before going deep. Invoke it by asking what you are missing; then reply "go on", "deeper", or "net", and the agent opens the map on the first turn.
+
 ## Layout
 
 - `skills/<skill-name>/SKILL.md` — one skill per directory.

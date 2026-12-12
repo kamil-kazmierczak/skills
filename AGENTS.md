@@ -35,5 +35,6 @@ That command validates every skill, syntax-checks `install.sh` and `uninstall.sh
 - `description` is at most 250 characters, third person, and has no XML or HTML tags.
 - Relative links in `SKILL.md` and `references/*.md` point at files that exist.
 - The skill folder has no `README.md` or `CHANGELOG.md`.
+- The available-skills list in the root `README.md` includes every skill. Update it when you add or remove a skill, link each `SKILL.md`, and keep each entry to at most three sentences.
 - Side-effect skills set `disable-model-invocation: true` and `allow_implicit_invocation: false`.
 - `./scripts/validate.sh` exits 0.
