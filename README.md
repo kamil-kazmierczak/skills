@@ -6,6 +6,7 @@ Authoring rules live in [AGENTS.md](AGENTS.md).
 
 ## Available skills
 
+- [audit-agents-compatibility](skills/audit-agents-compatibility/SKILL.md) - Audits skill format, installation, and execution across agents. Use it to check a skill or a repository before you share it.
 - [unknown-unknowns](skills/unknown-unknowns/SKILL.md) - This skill opens a live mind map on the first turn and explores the topic in short turns to show unknown unknowns. Use it to find blind spots, to learn a new field, or to see the full topic before you go deep. Ask what you are missing, then reply "go on", "deeper", or "net".
 
 ## Layout
