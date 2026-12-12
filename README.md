@@ -1,43 +1,48 @@
 # Skills
 
-Shared location for personal Codex skills and upstream imports.
+Shared agent skills for Codex, Cursor, and Claude Code.
 
-- `skills/<skill-name>/SKILL.md`: personal skills.
-- `skills/pocock-skills/<skill-name>/SKILL.md`: imported Matt Pocock skills and their accompanying files. Their directory and skill names start with `pocock-` (for example, `$pocock-grill-with-docs`). Their MIT license is kept in that group.
+Authoring rules live in [AGENTS.md](AGENTS.md).
 
-## Install into Codex
+## Layout
+
+- `skills/<skill-name>/SKILL.md` — one skill per directory.
+- `evals/<skill-name>.md` — optional eval notes for that skill.
+- `skills/unknown-unknowns/` — explores a topic in short turns, with a live mind map, to surface blind spots. Copied from [overment/skills](https://github.com/overment/skills) (`main`, MIT). Frontmatter keeps `license: MIT` and `metadata.author: overment`. The MIT notice is [skills/unknown-unknowns/LICENSE](skills/unknown-unknowns/LICENSE). Geist fonts under `assets/fonts/` are OFL-1.1; see [assets/fonts/OFL.txt](skills/unknown-unknowns/assets/fonts/OFL.txt). Eval notes are in [evals/unknown-unknowns.md](evals/unknown-unknowns.md).
+
+## Install
 
 From the repository, with Bash:
 
 ```bash
-./install.sh --dry-run   # Show what would change
-./install.sh            # Create the symlinks
+./install.sh --dry-run          # show the plan
+./install.sh                    # link into Codex and Cursor (the default)
+./install.sh --target all       # same as the default
+./install.sh --target codex     # Codex only: ~/.agents/skills/
+./install.sh --target cursor    # Cursor only: ~/.cursor/skills/
+./install.sh --help
 ```
 
-The installer finds every `SKILL.md` under `skills/` and links its containing
-directory into `~/.agents/skills/` using the directory name. Group folders are
-not linked. Skill directory names must be unique, even across groups.
-Existing correct links are kept. Other existing entries, including broken
-links, are reported without being replaced. The installer does not remove links.
+The installer finds every `SKILL.md` under `skills/` and links that skill's directory into the selected skill folders, using the directory name. Skill directory names must be unique. It checks the full plan before it creates any link. Existing correct links are kept. Any other existing path, including a broken link, stops the run and nothing is overwritten.
 
-Keep the checkout in place so the links keep working. After `git pull`,
-updates to existing linked skills are already available from the checkout.
-Run the installer again to add links for new skills, then open a fresh Codex
-session to check that it sees them. Run the installer separately on each
-machine where you use Codex.
+Keep this checkout in place so the links keep working. After `git pull`, updates to linked skills are already available. Run the installer again to add links for new skills, then open a fresh session. Run it on each machine where you use the skills.
 
-If you previously linked the imports without the `pocock-` prefix, running
-`./install.sh` creates the new links without deleting the old ones. Remove old
-links only after checking that they point to the former paths in this checkout.
-
-## Uninstall from Codex
+## Uninstall
 
 ```bash
-./uninstall.sh --dry-run   # Show which symlinks would be removed
-./uninstall.sh            # Remove those symlinks
+./uninstall.sh --dry-run
+./uninstall.sh
+./uninstall.sh --target codex
+./uninstall.sh --target cursor
+./uninstall.sh --help
 ```
 
-This removes the absolute symlinks created by this checkout's installer,
-including stale links to renamed or removed skills. It leaves skill files,
-regular files, directories, and links to other checkouts alone. Run it from
-this checkout before moving or deleting the checkout.
+`--target` accepts `codex`, `cursor`, or `all` (the default), same as the installer. Uninstall removes symlinks that point at skills in this checkout. It leaves skill files, regular files, directories, and links to other checkouts alone. Run it from this checkout before moving or deleting the checkout.
+
+## Validate
+
+```bash
+./scripts/validate.sh
+```
+
+That is the validation entry point. It checks skill frontmatter and layout, syntax-checks the install scripts, and smoke-tests install and uninstall against a temporary home directory.

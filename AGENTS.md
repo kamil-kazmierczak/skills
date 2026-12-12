@@ -1,0 +1,39 @@
+# AGENTS.md
+
+This repository holds agent skills for Codex, Cursor, and Claude Code.
+
+## Layout
+
+- `skills/<skill-name>/SKILL.md` is the skill entrypoint. `<skill-name>` is the directory name.
+- `skills/<skill-name>/references/` holds optional notes the skill links to.
+- `skills/<skill-name>/scripts/` holds optional helpers the skill runs.
+- `skills/<skill-name>/assets/` holds optional static files.
+- `skills/<skill-name>/agents/openai.yaml` is optional Codex metadata. It is required when the skill sets `disable-model-invocation: true`.
+- `evals/<skill-name>.md` holds optional eval notes for that skill.
+
+Do not put `README.md` or `CHANGELOG.md` inside a skill folder. Describe the repository in the root `README.md`.
+
+## Authoring
+
+- One skill per directory. Frontmatter `name` matches the directory name, and every skill name is unique.
+- `description` is at most 250 characters, third person, and contains no XML or HTML tags.
+- Write each skill so it runs in Codex, Cursor, and Claude Code. Keep the instructions portable.
+- Do not include personal paths, hostnames, or secrets.
+- A skill with side effects sets `disable-model-invocation: true` and ships `agents/openai.yaml` with `allow_implicit_invocation: false`.
+
+## Validation
+
+```bash
+./scripts/validate.sh
+```
+
+That command validates every skill, syntax-checks `install.sh` and `uninstall.sh`, and smoke-tests install and uninstall for Codex (`~/.agents/skills/`) and Cursor (`~/.cursor/skills/`).
+
+## Before committing
+
+- `name` matches the skill directory and is unique.
+- `description` is at most 250 characters, third person, and has no XML or HTML tags.
+- Relative links in `SKILL.md` and `references/*.md` point at files that exist.
+- The skill folder has no `README.md` or `CHANGELOG.md`.
+- Side-effect skills set `disable-model-invocation: true` and `allow_implicit_invocation: false`.
+- `./scripts/validate.sh` exits 0.
