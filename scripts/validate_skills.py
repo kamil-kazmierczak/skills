@@ -767,6 +767,46 @@ def check_skill(root: Path, skill_md: Path, errors: list[str]) -> str | None:
     return name if isinstance(name, str) else None
 
 
+AGENT_RULES = "AGENTS.md"
+PLACEHOLDER_SKILL = "<skill-name>"
+
+
+def mentions_concrete_skill(text: str, directory_name: str) -> bool:
+    """True when text names a real skill directory, not skills/<skill-name>/."""
+    if directory_name == "" or directory_name == PLACEHOLDER_SKILL:
+        return False
+    pattern = re.compile(
+        rf"(?<![\w-]){re.escape(directory_name)}(?![\w-])",
+        re.IGNORECASE,
+    )
+    return pattern.search(text) is not None
+
+
+def check_agents_rules_stay_general(
+    root: Path, directory_names: list[str], errors: list[str]
+) -> None:
+    path = root / AGENT_RULES
+    if not path.is_file():
+        errors.append(f"{AGENT_RULES}: file is missing")
+        return
+    try:
+        text = path.read_text(encoding="utf-8")
+    except UnicodeError:
+        errors.append(f"{AGENT_RULES}: file is not valid UTF-8")
+        return
+    reported: set[str] = set()
+    for directory_name in directory_names:
+        key = directory_name.casefold()
+        if key in reported:
+            continue
+        if mentions_concrete_skill(text, directory_name):
+            reported.add(key)
+            errors.append(
+                f"{AGENT_RULES}: do not name the skill directory {directory_name!r}. "
+                "Keep repository rules general. Use skills/<skill-name>/."
+            )
+
+
 def validate_root(root: Path) -> list[str]:
     skills_root = root / SKILLS_DIRNAME
     errors: list[str] = []
@@ -794,6 +834,8 @@ def validate_root(root: Path) -> list[str]:
             )
         else:
             names[name] = skill_md
+    directory_names = [skill_md.parent.name for skill_md in skill_files]
+    check_agents_rules_stay_general(root, directory_names, errors)
     return errors
 
 
