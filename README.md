@@ -6,13 +6,13 @@ Authoring rules live in [AGENTS.md](AGENTS.md).
 
 ## Available skills
 
-- [unknown-unknowns](skills/unknown-unknowns/SKILL.md) — Explores a topic in short turns, with a live mind map, to surface unknown unknowns. Use it when you want to find blind spots, get oriented in an unfamiliar field, or see a topic's landscape before going deep. Invoke it by asking what you are missing; then reply "go on", "deeper", or "net", and the agent opens the map on the first turn.
+- [unknown-unknowns](skills/unknown-unknowns/SKILL.md) - This skill opens a live mind map on the first turn and explores the topic in short turns to show unknown unknowns. Use it to find blind spots, to learn a new field, or to see the full topic before you go deep. Ask what you are missing, then reply "go on", "deeper", or "net".
 
 ## Layout
 
-- `skills/<skill-name>/SKILL.md` — one skill per directory.
-- `evals/<skill-name>.md` — optional eval notes for that skill.
-- `skills/unknown-unknowns/` — explores a topic in short turns, with a live mind map, to surface blind spots. Copied from [overment/skills](https://github.com/overment/skills) (`main`, MIT). Frontmatter keeps `license: MIT` and `metadata.author: overment`. The MIT notice is [skills/unknown-unknowns/LICENSE](skills/unknown-unknowns/LICENSE). Geist fonts under `assets/fonts/` are OFL-1.1; see [assets/fonts/OFL.txt](skills/unknown-unknowns/assets/fonts/OFL.txt). Eval notes are in [evals/unknown-unknowns.md](evals/unknown-unknowns.md).
+- `skills/<skill-name>/SKILL.md` - one skill per directory.
+- `evals/<skill-name>.md` - optional eval notes for that skill.
+- `skills/unknown-unknowns/` - explores a topic in short turns, with a live mind map, to surface blind spots. Copied from [overment/skills](https://github.com/overment/skills) (`main`, MIT). Frontmatter keeps `license: MIT` and `metadata.author: overment`. The MIT notice is [skills/unknown-unknowns/LICENSE](skills/unknown-unknowns/LICENSE). Geist fonts under `assets/fonts/` are OFL-1.1. See [assets/fonts/OFL.txt](skills/unknown-unknowns/assets/fonts/OFL.txt). Eval notes are in [evals/unknown-unknowns.md](evals/unknown-unknowns.md).
 
 ## Install
 
